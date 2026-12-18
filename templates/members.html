@@ -1,0 +1,28 @@
+<form method="POST" action="/members">
+    <h2>Add New Member</h2>
+
+    <input type="text" name="name"
+           placeholder="Member Name" required>
+
+    <input type="email" name="email"
+           placeholder="Email" required>
+
+    <input type="text" name="phone"
+           placeholder="Phone Number" required>
+
+    <input type="text" name="plan"
+           placeholder="Membership Plan" required>
+
+    <button type="submit">Add Member</button>
+</form>
+
+<h2>All Members</h2>
+
+{% for member in members %}
+    <p>
+        {{ member.name }} |
+        {{ member.email }} |
+        {{ member.phone }} |
+        {{ member.membership_plan }}
+    </p>
+{% endfor %}
